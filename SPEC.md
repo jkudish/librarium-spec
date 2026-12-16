@@ -14,10 +14,9 @@ collectors and the `collector: dataforseo` option, which Librarium JS now
 implements (same approval).
 1.4.0 adds the `serply` value of the `google` collector (Serply Google Search,
 web only), the `keenable` research source (Keenable Search, quick only), the
-`meta-ai` engine and the `bing` research source, both collected by Cloro, the
-`specstream` research source (SpecStream search and research reports), and the
-optional result field `search_queries`, each with `js` and `php` ids in the
-same release (approved by Joey Kudish on 2026-12-16, Amp thread
+`meta-ai` engine and the `bing` research source, both collected by Cloro, and
+the optional result field `search_queries` in the same release (approved by
+Joey Kudish on 2026-12-16, Amp thread
 T-01a27b69-487f-70bb-bece-6521ec184d2d).
 Governs: Librarium JS 2.0 (`jkudish/librarium`, npm `librarium`), Laravel AI
 Librarium 1.0 (`jkudish/laravel-ai-librarium`), the Firecrawl adapter
@@ -89,21 +88,9 @@ are skipped by `deep` the same way.
 | `openrouter` | OpenRouter grounded | — | `quick: grounded \| chat`, `model` |
 | `parallel` | Parallel turbo | Parallel research | `quick: turbo \| search`, `processor` (default `pro`) |
 | `perplexity` | Sonar Pro | Deep Research | `quick: sonar-pro \| search \| agent`, `deep_effort: medium \| high` |
-| `specstream` | SpecStream search | SpecStream research report | `speed: default \| fast`, `report_depth: quick \| standard \| deep` (default `standard`) |
 | `tavily` | Tavily search | — | — |
 | `valyu` | Valyu search | Valyu research | `mode` (default `standard`), `output` |
 | `you` | You.com answer | You.com research | `quick: answer \| research` |
-
-`specstream` (since 1.4) uses SpecStream's Search API for `quick`
-(`POST /v1/web-search`, one synchronous call; `speed: fast` is SpecStream's
-cheaper fast tier) and its research reports for `deep` (`POST /v1/research`,
-then the report is read until it completes; `report_depth` picks SpecStream's
-report depth, each at one fixed price). When a search or report has an
-answer, the pages SpecStream marks as cited become `citations` and every page
-it read becomes `search_results`; a search without an answer is search-only,
-so its results are the `citations`. Both variants report the price SpecStream
-charged. SpecStream's row-based Deep
-Search product (quoted and approved lists) is not a variant.
 
 `collector: direct | dataforseo` (since 1.1; JS since 1.3) is an option of
 `openai`, `claude`, `perplexity` (with `quick: sonar-pro`) and `gemini` (with
