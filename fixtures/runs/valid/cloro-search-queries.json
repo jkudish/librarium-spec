@@ -86,10 +86,10 @@
       "started_at": "2026-12-16T18:04:12Z",
       "duration_ms": 9000,
       "provenance": {
-        "provider": "cloro",
+        "provider": "cloro-bing",
         "variant": "search",
         "model": null,
-        "collector": "cloro"
+        "collector": null
       },
       "error": null
     }
