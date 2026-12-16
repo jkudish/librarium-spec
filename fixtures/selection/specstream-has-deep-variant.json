@@ -1,0 +1,32 @@
+{
+  "description": "specstream has quick and deep variants: once set up it joins the default quick set in catalog order (after perplexity, before tavily), and `depth: deep` keeps it while skipping tavily.",
+  "setup": {
+    "sources": [
+      "tavily",
+      "specstream",
+      "perplexity"
+    ],
+    "engines": {
+      "collector": "searchapi",
+      "configured": true
+    },
+    "groups": {}
+  },
+  "estimates": {},
+  "request": {
+    "question": "q",
+    "depth": "deep"
+  },
+  "expected": {
+    "selected": [
+      "perplexity",
+      "specstream"
+    ],
+    "skipped": [
+      {
+        "source": "tavily",
+        "reason": "no_deep_variant"
+      }
+    ]
+  }
+}
