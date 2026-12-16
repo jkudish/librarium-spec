@@ -307,6 +307,21 @@
       "php_credential": "services.kagi.key"
     },
     {
+      "id": "keenable",
+      "name": "Keenable",
+      "kind": "research",
+      "docs": "https://docs.keenable.ai/api-reference/search",
+      "variants": {
+        "quick": {
+          "js": "keenable/search",
+          "php": "keenable-search",
+          "env": "KEENABLE_API_KEY"
+        }
+      },
+      "options": {},
+      "php_credential": "services.keenable.key"
+    },
+    {
       "id": "openai",
       "name": "OpenAI",
       "kind": "research",

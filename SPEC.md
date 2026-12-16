@@ -13,7 +13,8 @@ T-01a21a26-2bda-76af-a5f4-f870892c427e).
 collectors and the `collector: dataforseo` option, which Librarium JS now
 implements (same approval).
 1.4.0 adds the `serply` value of the `google` collector (Serply Google Search,
-web only), with `js` and `php` ids in the same release.
+web only), and the `keenable` research source (Keenable Search, quick only),
+each with `js` and `php` ids in the same release.
 Governs: Librarium JS 2.0 (`jkudish/librarium`, npm `librarium`), Laravel AI
 Librarium 1.0 (`jkudish/laravel-ai-librarium`), the Firecrawl adapter
 (`jkudish/laravel-ai-librarium-firecrawl`), this package, the CLI, MCP, docs,
@@ -78,6 +79,7 @@ are skipped by `deep` the same way.
 | `grok` | Grok web search | — | `search: web \| x \| both` |
 | `jina` | Jina search | — | — |
 | `kagi` | Kagi FastGPT | — | — |
+| `keenable` | Keenable search | — | — |
 | `openai` | OpenAI chat with web search | OpenAI research | `model`, `effort` |
 | `openrouter` | OpenRouter grounded | — | `quick: grounded \| chat`, `model` |
 | `parallel` | Parallel turbo | Parallel research | `quick: turbo \| search`, `processor` (default `pro`) |
