@@ -91,7 +91,7 @@ are skipped by `deep` the same way.
 | `you` | You.com answer | You.com research | `quick: answer \| research` |
 
 `specstream` (since 1.5) uses SpecStream's Search API for `quick`
-(`GET /v1/web-search`, one synchronous call; `speed: fast` is SpecStream's
+(`POST /v1/web-search`, one synchronous call; `speed: fast` is SpecStream's
 cheaper fast tier) and its research reports for `deep` (`POST /v1/research`,
 then the report is read until it completes; `report_depth` picks SpecStream's
 report depth, each at one fixed price). When a search or report has an
