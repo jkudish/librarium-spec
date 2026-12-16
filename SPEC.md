@@ -1,7 +1,7 @@
 # Librarium simplified surface: specification
 
 Status: **approved** by Joey Kudish on 2026-10-12 (PlanMode epic #4954).
-Package version 1.4.0, distributed as npm `librarium-spec` and Composer `jkudish/librarium-spec`.
+Package version 1.5.0, distributed as npm `librarium-spec` and Composer `jkudish/librarium-spec`.
 1.1.0 adds optional result `search_results` and the `collector` option on
 `openai`, `claude`, `perplexity` and `gemini` (approved by Joey Kudish on
 2026-11-03, PlanMode #5820).
@@ -15,6 +15,9 @@ implements (same approval).
 1.4.0 adds the `serply` value of the `google` collector (Serply Google Search,
 web only), and the `keenable` research source (Keenable Search, quick only),
 each with `js` and `php` ids in the same release.
+1.5.0 adds the `meta-ai` engine and the `bing` research source, both collected
+by Cloro, and the optional result field `search_queries` (approved by Joey
+Kudish on 2026-12-16, Amp thread T-01a27b69-487f-70bb-bece-6521ec184d2d).
 Governs: Librarium JS 2.0 (`jkudish/librarium`, npm `librarium`), Laravel AI
 Librarium 1.0 (`jkudish/laravel-ai-librarium`), the Firecrawl adapter
 (`jkudish/laravel-ai-librarium-firecrawl`), this package, the CLI, MCP, docs,
@@ -70,6 +73,7 @@ are skipped by `deep` the same way.
 
 | Source | quick | deep | Options (replace today's extra profiles) |
 | --- | --- | --- | --- |
+| `bing` | Bing results via Cloro | — | — |
 | `brave` | Brave answers | — | `results: answer \| search` (brave-search) |
 | `claude` | Claude chat with web search | — | `model` |
 | `exa` | Exa search | Exa research | — |
@@ -131,6 +135,7 @@ selected source option is a validation error.
 | `google-ai-overview` | searchapi, cloro, firecrawl (PHP adapter) |
 | `copilot` | searchapi, firecrawl (PHP adapter) |
 | `bing-ai-mode` | cloro |
+| `meta-ai` | cloro |
 
 The collector is configuration (`engines.collector`, per-engine override), not
 part of the name. DataForSEO's and Cloro's standard/live task priority is a
@@ -143,7 +148,12 @@ evidence. Cloro deletes finished tasks 24 hours after they were created, so a
 `standard` result not retrieved by then fails with a non-retryable error even
 though Cloro billed the task.
 `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different
-product from `copilot`. The Firecrawl adapter additionally lets an app declare
+product from `copilot`. `meta-ai` is Meta AI (meta.ai) as a logged-out visitor
+sees it. Logged out, it declines many prompts, especially English "best X"
+questions; Cloro charges nothing for a declined prompt, and the result fails
+with a non-retryable error. `bing` (since 1.5) is a research source: Bing's
+organic results through one synchronous Cloro call, with the same shape as
+`google` and no `priority` option. The Firecrawl adapter additionally lets an app declare
 its own engine by URL (section 9). Engines never join the default source set: they answer a
 different question ("how do AI products describe X?") and cost per lookup.
 Today's visibility "API baselines" are dropped; name `perplexity` or `gemini`
@@ -237,6 +247,13 @@ Schemas: `schema/request.schema.json`, `schema/run.schema.json`,
   set. A listed page was retrieved, not necessarily read or rejected.
   Search-only sources, whose results already are the `citations`, omit it.
   Readers built against 1.0 must be updated before reading Runs that carry it.
+- `search_queries` (optional, since 1.5) are the web search queries the
+  source reported running while answering, as strings in provider order,
+  exact duplicates removed. Today Cloro reports them for `chatgpt` and
+  `meta-ai`. Absent or `null` means the source did not report them, which is
+  not evidence that it ran none; ChatGPT, for example, leaves them out of
+  most logged-out answers. `[]` means it reported none. Readers that predate
+  1.5 must be updated before reading Runs that carry it.
 - `cost.reported` is provider-reported only; unknown is `null`, never `"0"`.
   `cost.complete` is true only when every result reported a cost.
 

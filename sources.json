@@ -4,6 +4,22 @@
   "notes": "Order is catalog order (used by the budget rule). 'js' and 'php' are the legacy profile ids each variant replaces; null means not available in that language today. Pricing stays in each package (JS pricing snapshot, PHP laravel-ai-pricing).",
   "sources": [
     {
+      "id": "bing",
+      "name": "Bing results",
+      "kind": "research",
+      "docs": "https://librarium.si/docs/providers",
+      "variants": {
+        "quick": {
+          "js": "cloro-bing/search",
+          "php": "cloro-bing-search",
+          "env": "CLORO_API_KEY"
+        }
+      },
+      "options": {},
+      "php_credential": "services.cloro.key",
+      "notes": "Collected by Cloro (one synchronous call per lookup)."
+    },
+    {
       "id": "brave",
       "name": "Brave",
       "kind": "research",
@@ -832,6 +848,30 @@
               ],
               "js_live": "cloro-bing-ai-mode/live",
               "php_live": "cloro-bing-ai-mode-live"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "kind": "engine",
+      "observation": "surface",
+      "collectors": {
+        "cloro": {
+          "js": "cloro-meta-ai/standard",
+          "php": "cloro-meta-ai",
+          "env": "CLORO_API_KEY",
+          "options": {
+            "priority": {
+              "default": "standard",
+              "values": [
+                "standard",
+                "live"
+              ],
+              "js_live": "cloro-meta-ai/live",
+              "php_live": "cloro-meta-ai-live"
             }
           }
         }

@@ -1,0 +1,36 @@
+{
+  "description": "With the cloro collector, meta-ai and bing-ai-mode both run; copilot, which Cloro does not collect, is skipped with no_collector.",
+  "setup": {
+    "sources": [
+      "exa",
+      "kagi",
+      "perplexity"
+    ],
+    "engines": {
+      "collector": "cloro",
+      "configured": true
+    },
+    "groups": {}
+  },
+  "estimates": {},
+  "request": {
+    "question": "q",
+    "only": [
+      "meta-ai",
+      "copilot",
+      "bing-ai-mode"
+    ]
+  },
+  "expected": {
+    "selected": [
+      "bing-ai-mode",
+      "meta-ai"
+    ],
+    "skipped": [
+      {
+        "source": "copilot",
+        "reason": "no_collector"
+      }
+    ]
+  }
+}

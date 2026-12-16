@@ -1,0 +1,25 @@
+{
+  "description": "bing is a research source collected by Cloro: once set up it joins the default quick set and comes first in catalog order, while engines still stay out.",
+  "setup": {
+    "sources": [
+      "exa",
+      "bing"
+    ],
+    "engines": {
+      "collector": "cloro",
+      "configured": true
+    },
+    "groups": {}
+  },
+  "estimates": {},
+  "request": {
+    "question": "q"
+  },
+  "expected": {
+    "selected": [
+      "bing",
+      "exa"
+    ],
+    "skipped": []
+  }
+}
