@@ -265,7 +265,7 @@
           }
         },
         "search_queries": {
-          "description": "Optional (since 1.5). Web search queries the source reported running while answering, in provider order with exact duplicates removed. Absent or null: the source did not report them. [] : it reported none.",
+          "description": "Optional (since 1.4). Web search queries the source reported running while answering, in provider order with exact duplicates removed. Absent or null: the source did not report them. [] : it reported none.",
           "type": [
             "array",
             "null"
