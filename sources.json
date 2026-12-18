@@ -537,6 +537,45 @@
       "notes": "collector dataforseo asks the same provider through DataForSEO's LLM Responses API (Live) with DataForSEO credentials."
     },
     {
+      "id": "specstream",
+      "name": "SpecStream",
+      "kind": "research",
+      "docs": "https://specstream.ai/docs",
+      "variants": {
+        "quick": {
+          "js": "specstream/search",
+          "php": "specstream-search",
+          "env": "SPECSTREAM_API_KEY"
+        },
+        "deep": {
+          "js": "specstream/research",
+          "php": "specstream-research",
+          "env": "SPECSTREAM_API_KEY"
+        }
+      },
+      "options": {
+        "speed": {
+          "type": "string",
+          "default": "default",
+          "values": [
+            "default",
+            "fast"
+          ]
+        },
+        "report_depth": {
+          "type": "string",
+          "default": "standard",
+          "values": [
+            "quick",
+            "standard",
+            "deep"
+          ]
+        }
+      },
+      "php_credential": "services.specstream.key",
+      "notes": "quick is the Search API (POST /v1/web-search; speed sets its tier). deep is a research report (POST /v1/research, then poll; report_depth sets its depth and fixed price). SpecStream's row-based Deep Search product is out of scope."
+    },
+    {
       "id": "tavily",
       "name": "Tavily",
       "kind": "research",
