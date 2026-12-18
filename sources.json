@@ -770,6 +770,11 @@
             }
           }
         },
+        "serpbase": {
+          "js": "serpbase-google-ai-mode/surface",
+          "php": "serpbase-google-ai-mode",
+          "env": "SERPBASE_API_KEY"
+        },
         "firecrawl": {
           "js": null,
           "php": "laravel-ai-librarium-firecrawl",

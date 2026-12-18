@@ -17,7 +17,8 @@ web only), the `keenable` research source (Keenable Search, quick only), the
 `meta-ai` engine and the `bing` research source, both collected by Cloro, and
 the optional result field `search_queries` in the same release (approved by
 Joey Kudish on 2026-12-16, Amp thread
-T-01a27b69-487f-70bb-bece-6521ec184d2d).
+T-01a27b69-487f-70bb-bece-6521ec184d2d), and the `serpbase` collector for
+`google-ai-mode` (approved by Joey Kudish on 2026-12-18, same thread).
 Governs: Librarium JS 2.0 (`jkudish/librarium`, npm `librarium`), Laravel AI
 Librarium 1.0 (`jkudish/laravel-ai-librarium`), the Firecrawl adapter
 (`jkudish/laravel-ai-librarium-firecrawl`), this package, the CLI, MCP, docs,
@@ -131,7 +132,7 @@ selected source option is a validation error.
 | --- | --- |
 | `chatgpt` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
 | `gemini-app` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
-| `google-ai-mode` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
+| `google-ai-mode` | searchapi, dataforseo, cloro, serpbase, firecrawl (PHP adapter) |
 | `google-ai-overview` | searchapi, cloro, firecrawl (PHP adapter) |
 | `copilot` | searchapi, firecrawl (PHP adapter) |
 | `bing-ai-mode` | cloro |
@@ -153,7 +154,10 @@ sees it. Logged out, it declines many prompts, especially English "best X"
 questions; Cloro charges nothing for a declined prompt, and the result fails
 with a non-retryable error. `bing` (since 1.4) is a research source: Bing's
 organic results through one synchronous Cloro call, with the same shape as
-`google` and no `priority` option. The Firecrawl adapter additionally lets an app declare
+`google` and no `priority` option. SerpBase (since 1.4) collects only
+`google-ai-mode`, through one synchronous call with no `priority` option; it
+reports usage in credits, so its results carry `cost.reported: null` and the
+credits stay in the evidence. The Firecrawl adapter additionally lets an app declare
 its own engine by URL (section 9). Engines never join the default source set: they answer a
 different question ("how do AI products describe X?") and cost per lookup.
 Today's visibility "API baselines" are dropped; name `perplexity` or `gemini`
