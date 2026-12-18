@@ -1,7 +1,7 @@
 # Librarium simplified surface: specification
 
 Status: **approved** by Joey Kudish on 2026-10-12 (PlanMode epic #4954).
-Package version 1.3.0, distributed as npm `librarium-spec` and Composer `jkudish/librarium-spec`.
+Package version 1.4.0, distributed as npm `librarium-spec` and Composer `jkudish/librarium-spec`.
 1.1.0 adds optional result `search_results` and the `collector` option on
 `openai`, `claude`, `perplexity` and `gemini` (approved by Joey Kudish on
 2026-11-03, PlanMode #5820).
@@ -12,6 +12,13 @@ T-01a21a26-2bda-76af-a5f4-f870892c427e).
 1.3.0 fills in the `js` and `js_live` ids for the DataForSEO and Cloro
 collectors and the `collector: dataforseo` option, which Librarium JS now
 implements (same approval).
+1.4.0 adds the `serply` value of the `google` collector (Serply Google Search,
+web only), the `keenable` research source (Keenable Search, quick only), the
+`meta-ai` engine and the `bing` research source, both collected by Cloro,
+the optional result field `search_queries`, the `serpbase` collector for
+`google-ai-mode`, and the `specstream` research source (search and research
+reports). Release scope was approved in Amp thread
+T-01a27b69-487f-70bb-bece-6521ec184d2d.
 Governs: Librarium JS 2.0 (`jkudish/librarium`, npm `librarium`), Laravel AI
 Librarium 1.0 (`jkudish/laravel-ai-librarium`), the Firecrawl adapter
 (`jkudish/laravel-ai-librarium-firecrawl`), this package, the CLI, MCP, docs,
@@ -67,22 +74,36 @@ are skipped by `deep` the same way.
 
 | Source | quick | deep | Options (replace today's extra profiles) |
 | --- | --- | --- | --- |
+| `bing` | Bing results via Cloro | — | — |
 | `brave` | Brave answers | — | `results: answer \| search` (brave-search) |
 | `claude` | Claude chat with web search | — | `model` |
 | `exa` | Exa search | Exa research | — |
 | `firecrawl` | Firecrawl search | — | `sources`, `limit` |
 | `gemini` | Gemini grounded | Gemini Deep Research | `quick: grounded \| chat` |
-| `google` | Google results via a SERP collector | — | `collector: searchapi \| serpapi \| serpbase \| cloro`, `vertical: web \| news` (news needs `serpbase` or `cloro`) |
+| `google` | Google results via a SERP collector | — | `collector: searchapi \| serpapi \| serpbase \| cloro \| serply`, `vertical: web \| news` (news needs `serpbase` or `cloro`) |
 | `grok` | Grok web search | — | `search: web \| x \| both` |
 | `jina` | Jina search | — | — |
 | `kagi` | Kagi FastGPT | — | — |
+| `keenable` | Keenable search | — | — |
 | `openai` | OpenAI chat with web search | OpenAI research | `model`, `effort` |
 | `openrouter` | OpenRouter grounded | — | `quick: grounded \| chat`, `model` |
 | `parallel` | Parallel turbo | Parallel research | `quick: turbo \| search`, `processor` (default `pro`) |
 | `perplexity` | Sonar Pro | Deep Research | `quick: sonar-pro \| search \| agent`, `deep_effort: medium \| high` |
+| `specstream` | SpecStream search | SpecStream research report | `speed: default \| fast`, `report_depth: quick \| standard \| deep` (default `standard`) |
 | `tavily` | Tavily search | — | — |
 | `valyu` | Valyu search | Valyu research | `mode` (default `standard`), `output` |
 | `you` | You.com answer | You.com research | `quick: answer \| research` |
+
+`specstream` (since 1.4) uses SpecStream's Search API for `quick`
+(`POST /v1/web-search`, one synchronous call; `speed: fast` is SpecStream's
+cheaper fast tier) and its research reports for `deep` (`POST /v1/research`,
+then the report is read until it completes; `report_depth` picks SpecStream's
+report depth, each at one fixed price). When a search or report has an
+answer, the pages SpecStream marks as cited become `citations` and every page
+it read becomes `search_results`; a search without an answer is search-only,
+so its results are the `citations`. Both variants report the price SpecStream
+charged. SpecStream's row-based Deep
+Search product (quoted and approved lists) is not a variant.
 
 `collector: direct | dataforseo` (since 1.1; JS since 1.3) is an option of
 `openai`, `claude`, `perplexity` (with `quick: sonar-pro`) and `gemini` (with
@@ -123,10 +144,11 @@ selected source option is a validation error.
 | --- | --- |
 | `chatgpt` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
 | `gemini-app` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
-| `google-ai-mode` | searchapi, dataforseo, cloro, firecrawl (PHP adapter) |
+| `google-ai-mode` | searchapi, dataforseo, cloro, serpbase, firecrawl (PHP adapter) |
 | `google-ai-overview` | searchapi, cloro, firecrawl (PHP adapter) |
 | `copilot` | searchapi, firecrawl (PHP adapter) |
 | `bing-ai-mode` | cloro |
+| `meta-ai` | cloro |
 
 The collector is configuration (`engines.collector`, per-engine override), not
 part of the name. DataForSEO's and Cloro's standard/live task priority is a
@@ -139,7 +161,15 @@ evidence. Cloro deletes finished tasks 24 hours after they were created, so a
 `standard` result not retrieved by then fails with a non-retryable error even
 though Cloro billed the task.
 `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different
-product from `copilot`. The Firecrawl adapter additionally lets an app declare
+product from `copilot`. `meta-ai` is Meta AI (meta.ai) as a logged-out visitor
+sees it. Logged out, it declines many prompts, especially English "best X"
+questions; Cloro charges nothing for a declined prompt, and the result fails
+with a non-retryable error. `bing` (since 1.4) is a research source: Bing's
+organic results through one synchronous Cloro call, with the same shape as
+`google` and no `priority` option. SerpBase (since 1.4) collects only
+`google-ai-mode`, through one synchronous call with no `priority` option; it
+reports usage in credits, so its results carry `cost.reported: null` and the
+credits stay in the evidence. The Firecrawl adapter additionally lets an app declare
 its own engine by URL (section 9). Engines never join the default source set: they answer a
 different question ("how do AI products describe X?") and cost per lookup.
 Today's visibility "API baselines" are dropped; name `perplexity` or `gemini`
@@ -233,6 +263,13 @@ Schemas: `schema/request.schema.json`, `schema/run.schema.json`,
   set. A listed page was retrieved, not necessarily read or rejected.
   Search-only sources, whose results already are the `citations`, omit it.
   Readers built against 1.0 must be updated before reading Runs that carry it.
+- `search_queries` (optional, since 1.4) are the web search queries the
+  source reported running while answering, as strings in provider order,
+  exact duplicates removed. Today Cloro reports them for `chatgpt` and
+  `meta-ai`. Absent or `null` means the source did not report them, which is
+  not evidence that it ran none; ChatGPT, for example, leaves them out of
+  most logged-out answers. `[]` means it reported none. Readers that predate
+  1.4 must be updated before reading Runs that carry it.
 - `cost.reported` is provider-reported only; unknown is `null`, never `"0"`.
   `cost.complete` is true only when every result reported a cost.
 

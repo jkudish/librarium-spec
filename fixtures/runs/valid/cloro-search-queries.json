@@ -1,0 +1,99 @@
+{
+  "spec": "librarium.run/1",
+  "id": "run_01JF0C10R0SEARCHQ0ER1ES000",
+  "question": "Which privacy-first analytics tools work for an EU SaaS?",
+  "depth": "quick",
+  "status": "done",
+  "created_at": "2026-12-16T18:04:11Z",
+  "finished_at": "2026-12-16T18:04:52Z",
+  "cost": {
+    "estimated": null,
+    "reported": null,
+    "complete": false,
+    "max": null
+  },
+  "results": [
+    {
+      "source": "chatgpt",
+      "status": "done",
+      "observation": "surface",
+      "answer": "## Options\nPlausible and Fathom are EU-friendly.",
+      "citations": [
+        {
+          "url": "https://plausible.io/privacy-focused-web-analytics",
+          "title": "Privacy-focused web analytics"
+        }
+      ],
+      "search_queries": [
+        "privacy-first analytics tools EU SaaS",
+        "Plausible vs Fathom GDPR"
+      ],
+      "cost": {
+        "estimated": null,
+        "reported": null
+      },
+      "started_at": "2026-12-16T18:04:12Z",
+      "duration_ms": 31000,
+      "provenance": {
+        "provider": "chatgpt",
+        "variant": "surface",
+        "model": "gpt-5-3",
+        "collector": "cloro"
+      },
+      "error": null
+    },
+    {
+      "source": "meta-ai",
+      "status": "done",
+      "observation": "surface",
+      "answer": "Plausible and Matomo both keep data in the EU.",
+      "citations": [
+        {
+          "url": "https://matomo.org/",
+          "title": "Matomo"
+        }
+      ],
+      "search_queries": null,
+      "cost": {
+        "estimated": null,
+        "reported": null
+      },
+      "started_at": "2026-12-16T18:04:12Z",
+      "duration_ms": 22000,
+      "provenance": {
+        "provider": "meta-ai",
+        "variant": "surface",
+        "model": null,
+        "collector": "cloro"
+      },
+      "error": null
+    },
+    {
+      "source": "bing",
+      "status": "done",
+      "observation": "api",
+      "answer": null,
+      "citations": [
+        {
+          "url": "https://usefathom.com/",
+          "title": "Fathom Analytics"
+        }
+      ],
+      "cost": {
+        "estimated": null,
+        "reported": null
+      },
+      "started_at": "2026-12-16T18:04:12Z",
+      "duration_ms": 9000,
+      "provenance": {
+        "provider": "cloro-bing",
+        "variant": "search",
+        "model": null,
+        "collector": null
+      },
+      "error": null
+    }
+  ],
+  "skipped": [],
+  "notices": []
+}

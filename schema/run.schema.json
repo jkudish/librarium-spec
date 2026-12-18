@@ -264,6 +264,17 @@
             }
           }
         },
+        "search_queries": {
+          "description": "Optional (since 1.4). Web search queries the source reported running while answering, in provider order with exact duplicates removed. Absent or null: the source did not report them. [] : it reported none.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "cost": {
           "type": "object",
           "additionalProperties": false,

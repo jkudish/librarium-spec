@@ -1,0 +1,34 @@
+{
+  "description": "With the serpbase collector, google-ai-mode runs; chatgpt, which SerpBase does not collect, is skipped with no_collector.",
+  "setup": {
+    "sources": [
+      "exa",
+      "kagi",
+      "perplexity"
+    ],
+    "engines": {
+      "collector": "serpbase",
+      "configured": true
+    },
+    "groups": {}
+  },
+  "estimates": {},
+  "request": {
+    "question": "q",
+    "only": [
+      "chatgpt",
+      "google-ai-mode"
+    ]
+  },
+  "expected": {
+    "selected": [
+      "google-ai-mode"
+    ],
+    "skipped": [
+      {
+        "source": "chatgpt",
+        "reason": "no_collector"
+      }
+    ]
+  }
+}

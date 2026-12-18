@@ -4,6 +4,22 @@
   "notes": "Order is catalog order (used by the budget rule). 'js' and 'php' are the legacy profile ids each variant replaces; null means not available in that language today. Pricing stays in each package (JS pricing snapshot, PHP laravel-ai-pricing).",
   "sources": [
     {
+      "id": "bing",
+      "name": "Bing results",
+      "kind": "research",
+      "docs": "https://librarium.si/docs/providers",
+      "variants": {
+        "quick": {
+          "js": "cloro-bing/search",
+          "php": "cloro-bing-search",
+          "env": "CLORO_API_KEY"
+        }
+      },
+      "options": {},
+      "php_credential": "services.cloro.key",
+      "notes": "Collected by Cloro (one synchronous call per lookup)."
+    },
+    {
       "id": "brave",
       "name": "Brave",
       "kind": "research",
@@ -186,7 +202,8 @@
             "searchapi",
             "serpapi",
             "serpbase",
-            "cloro"
+            "cloro",
+            "serply"
           ],
           "variants": {
             "serpapi": {
@@ -203,6 +220,11 @@
               "js": "cloro-google/search",
               "php": "cloro-google-search",
               "env": "CLORO_API_KEY"
+            },
+            "serply": {
+              "js": "serply/search",
+              "php": "serply-search",
+              "env": "SERPLY_API_KEY"
             }
           }
         },
@@ -299,6 +321,21 @@
       },
       "options": {},
       "php_credential": "services.kagi.key"
+    },
+    {
+      "id": "keenable",
+      "name": "Keenable",
+      "kind": "research",
+      "docs": "https://docs.keenable.ai/api-reference/search",
+      "variants": {
+        "quick": {
+          "js": "keenable/search",
+          "php": "keenable-search",
+          "env": "KEENABLE_API_KEY"
+        }
+      },
+      "options": {},
+      "php_credential": "services.keenable.key"
     },
     {
       "id": "openai",
@@ -498,6 +535,45 @@
       },
       "php_credential": "services.perplexity.key",
       "notes": "collector dataforseo asks the same provider through DataForSEO's LLM Responses API (Live) with DataForSEO credentials."
+    },
+    {
+      "id": "specstream",
+      "name": "SpecStream",
+      "kind": "research",
+      "docs": "https://specstream.ai/docs",
+      "variants": {
+        "quick": {
+          "js": "specstream/search",
+          "php": "specstream-search",
+          "env": "SPECSTREAM_API_KEY"
+        },
+        "deep": {
+          "js": "specstream/research",
+          "php": "specstream-research",
+          "env": "SPECSTREAM_API_KEY"
+        }
+      },
+      "options": {
+        "speed": {
+          "type": "string",
+          "default": "default",
+          "values": [
+            "default",
+            "fast"
+          ]
+        },
+        "report_depth": {
+          "type": "string",
+          "default": "standard",
+          "values": [
+            "quick",
+            "standard",
+            "deep"
+          ]
+        }
+      },
+      "php_credential": "services.specstream.key",
+      "notes": "quick is the Search API (POST /v1/web-search; speed sets its tier). deep is a research report (POST /v1/research, then poll; report_depth sets its depth and fixed price). SpecStream's row-based Deep Search product is out of scope."
     },
     {
       "id": "tavily",
@@ -733,6 +809,11 @@
             }
           }
         },
+        "serpbase": {
+          "js": "serpbase-google-ai-mode/surface",
+          "php": "serpbase-google-ai-mode",
+          "env": "SERPBASE_API_KEY"
+        },
         "firecrawl": {
           "js": null,
           "php": "laravel-ai-librarium-firecrawl",
@@ -811,6 +892,30 @@
               ],
               "js_live": "cloro-bing-ai-mode/live",
               "php_live": "cloro-bing-ai-mode-live"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "kind": "engine",
+      "observation": "surface",
+      "collectors": {
+        "cloro": {
+          "js": "cloro-meta-ai/standard",
+          "php": "cloro-meta-ai",
+          "env": "CLORO_API_KEY",
+          "options": {
+            "priority": {
+              "default": "standard",
+              "values": [
+                "standard",
+                "live"
+              ],
+              "js_live": "cloro-meta-ai/live",
+              "php_live": "cloro-meta-ai-live"
             }
           }
         }
